@@ -764,6 +764,7 @@ $(document).ready(function () {
     var compiled = compile();
     if (compiled == null) {
       $('#guardar_salida').html(COMPILATION_ERROR);
+      $('#guardar_descargar').hide().attr('href', '#').removeAttr('download');
       return;
     }
     $('#ejecutar').trigger('lock');
@@ -794,6 +795,7 @@ $(document).ready(function () {
     $('#worldclean').removeAttr('disabled');
     var blob = new Blob([mundo.output()], { type: 'text/xml' });
     $('#guardar_descargar')
+      .show()
       .attr('href', window.URL.createObjectURL(blob))
       .attr('download', 'mundo.out');
   });
@@ -1028,6 +1030,7 @@ $(document).ready(function () {
     $('#guardar_salida').html(htmlEscape(editor.getValue()));
     var blob = new Blob([editor.getValue()], { type: 'text/xml' });
     $('#guardar_descargar')
+      .show()
       .attr('href', window.URL.createObjectURL(blob))
       .attr('download', 'karel.txt');
   });
@@ -1065,6 +1068,7 @@ $(document).ready(function () {
     $('#guardar_salida').html(htmlEscape($('script#xmlMundo').html()));
     var blob = new Blob([$('script#xmlMundo').html()], { type: 'text/xml' });
     $('#guardar_descargar')
+      .show()
       .attr('href', window.URL.createObjectURL(blob))
       .attr('download', 'mundo.in');
   });
