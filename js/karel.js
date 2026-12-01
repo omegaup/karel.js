@@ -589,12 +589,6 @@ var World = function (w, h) {
   self.init(w, h);
 };
 
-World.prototype.reset = function () {
-  var self = this;
-
-  self.init(self.w, self.h);
-};
-
 World.prototype.createMaps = function () {
   var self = this;
 
