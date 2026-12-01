@@ -221,3 +221,27 @@ describe('karelpascal compilation', function () {
     );
   });
 });
+
+describe('World.prototype.reset', function () {
+  it('restores initial world state', function () {
+    const world = new karel.World(10, 10);
+    world.move(2, 3);
+    world.rotate('ESTE');
+    world.setBagBuzzers(4);
+    world.setBuzzers(2, 3, 5);
+
+    world.i = 5;
+    world.j = 6;
+    world.orientation = 0;
+    world.bagBuzzers = 1;
+    world.pickBuzzer(2, 3);
+
+    world.reset();
+
+    assert.equal(world.i, 2);
+    assert.equal(world.j, 3);
+    assert.equal(world.orientation, 2);
+    assert.equal(world.bagBuzzers, 4);
+    assert.equal(world.buzzers(2, 3), 5);
+  });
+});
